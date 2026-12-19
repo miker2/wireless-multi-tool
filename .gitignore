@@ -1,0 +1,30 @@
+# KiCad temporary, lock, backup, and local session files
+*.kicad_prl
+*.lck
+~*.lck
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+*.net
+*.xml
+*.erc
+*.rpt
+*-erc.json
+*-drc.json
+*.dsn
+*.ses
+
+# SPICE & Python temporary files
+__pycache__/
+*.pyc
+*.raw
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp

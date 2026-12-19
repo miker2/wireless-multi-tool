@@ -1,0 +1,11 @@
+* Sim 6: USB 2.0 Full-Speed (12 Mbps) S3 Driver + R13/R14=22R + USBLC6-2SC6 (3pF) + 45-ohm line
+Vtx tx_int 0 PULSE(0 3.3 20n 4n 4n 40n 83.33n)
+R_s3 tx_int s3_pad 22
+R_ser s3_pad esd_node 22
+C_esd esd_node 0 3p
+* Short PCB trace + USB cable load (~45 ohm single-ended / 50pF max capacitive load)
+T_trace esd_node 0 conn_node 0 Z0=45 TD=0.3n
+R_term conn_node 0 45
+C_load conn_node 0 10p
+.tran 0.1n 120n
+.end

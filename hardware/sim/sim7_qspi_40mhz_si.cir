@@ -1,0 +1,8 @@
+* Sim 7: 40 MHz QSPI Clock/Data SI (ESP32-S3 driver ~35 ohm -> 60mm 50-ohm trace -> C5 + CC1101 + PN532 + Cam ~ 28pF total)
+Vsck sck_int 0 PULSE(0 3.3 5n 1.5n 1.5n 11n 25n)
+Rs3 sck_int sck_pin 35
+T_qspi sck_pin 0 qspi_far 0 Z0=50 TD=0.4n
+* Combined capacitive load of 4 SPI devices (C5 + CC1101 + PN532 + Arducam ~ 28 pF)
+C_load qspi_far 0 28p
+.tran 0.05n 60n
+.end

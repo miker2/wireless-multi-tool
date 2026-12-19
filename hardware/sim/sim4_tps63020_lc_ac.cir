@@ -1,0 +1,10 @@
+* Sim 4: TPS63020 Output LC Filter AC Response (1.5uH DCR=35m, 3x22uF derated to 33uF eff, ESR=3.3m, Rload=4.1 ohm ~ 800mA)
+Vin sw_node 0 AC 1
+L2 sw_node l_int 1.5u
+R_dcr l_int vout 0.035
+* 3x 22uF 0805 MLCC (derated ~50% at 3.3V -> 33uF effective, parallel ESR ~ 3.3 mohm)
+C_out vout c_esr 33u
+R_esr c_esr 0 0.0033
+R_load vout 0 4.1
+.ac dec 50 1k 10Meg
+.end

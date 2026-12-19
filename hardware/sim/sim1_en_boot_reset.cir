@@ -1,0 +1,26 @@
+* Sim 1: ESP32-S3 & ESP32-C5 EN RC Power-On Delay + TCA8418 Reset Pulse & Boot Contention
+V3V3 v3v3 0 PWL(0 0 1m 3.3)
+
+* ESP32-S3 EN: R12=10k, C12=1uF
+R12 v3v3 s3_en 10k
+C12 s3_en 0 1u
+
+* ESP32-C5 EN: R21=10k, C29=1uF, driven by TCA8418 ROW6 via R32=1k
+* TCA8418 ROW6 is Hi-Z at power-up (0..30ms), pulls LOW (30ms..40ms), releases Hi-Z (40ms..65ms)
+R21 v3v3 c5_en 10k
+C29 c5_en 0 1u
+R32 c5_en row6_sw 1k
+* Voltage-controlled switch modeling TCA8418 ROW6 open-drain pull-down (Ron=15 ohm, Roff=100Meg)
+Vctrl_en ctrl_en 0 PULSE(0 3.3 30m 10u 10u 10m 100m)
+S_row6 row6_sw 0 ctrl_en 0 SW_TCA
+.model SW_TCA SW(Vt=1.65 Ron=15 Roff=100Meg)
+
+* ESP32-C5 BOOT Contention Test: R28=10k pull-up, R33=1k from TCA8418 ROW7 (stuck HIGH 3.3V), SW3 pressed at 30ms
+R28 v3v3 c5_boot 10k
+Vrow7_hi row7_hi 0 DC 3.3
+R33 row7_hi c5_boot 1k
+S_sw3 c5_boot 0 ctrl_en 0 SW_BTN
+.model SW_BTN SW(Vt=1.65 Ron=0.5 Roff=100Meg)
+
+.tran 50u 65m
+.end

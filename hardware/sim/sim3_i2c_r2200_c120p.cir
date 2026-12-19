@@ -1,0 +1,9 @@
+* Sim 3: I2C Bus Rise Time Rp=2200 Cbus=120pF
+V3V3 v3v3 0 DC 3.3
+Rp v3v3 sda 2200
+Cbus sda 0 1.2e-10
+Vdrv drv 0 PULSE(3.3 0 0.5u 5n 5n 1.25u 2.5u)
+S_od sda 0 drv 0 SW_OD
+.model SW_OD SW(Vt=1.65 Ron=25 Roff=100Meg)
+.tran 2n 4u
+.end

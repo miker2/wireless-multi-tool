@@ -1,0 +1,9 @@
+* Sim 5: BQ25895 STAT LED Current across VSYS = 3.0V..4.35V
+Vsys vsys 0 DC 3.7
+R3 vsys anode 1k
+D2 anode stat GREEN_LED
+.model GREEN_LED D(IS=1e-20 N=2.2 RS=5)
+* STAT open-drain sink (Ron ~ 20 ohm)
+Rstat stat 0 20
+.dc Vsys 3.0 4.35 0.05
+.end

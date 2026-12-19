@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "wmt")(type "KiCad")(uri "${KIPRJMOD}/lib/wmt.pretty")(options "")(descr "Wireless Multi-Tool custom footprints"))
+)
