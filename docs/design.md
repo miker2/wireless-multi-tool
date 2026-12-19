@@ -9,7 +9,7 @@ and 29 test points).
 
 | Phase | Board | Contents |
 |---|---|---|
-| **Rev A — carrier** | 4-layer, JLC PCBA for fine-pitch parts, hand-solder headers/modules | On-board: power (USB-C, USBLC6-2SC6, TUSB320LAI, BQ25895, TPS63020, MAX17048, AP2112K-3.3, `SW5` power switch, `JP1–JP3` jumpers), `ESP32-S3-WROOM-1-N16R8`, `ESP32-C5-WROOM-1U-N8R8`, `TCA8418` + 5×4 keypad, Hirose DM3AT microSD, IR transceiver (`TSOP38238` + `AO3400A`/940 nm LED), `MAX98357A` I2S 3W speaker amp, `ICS-43434` I2S MEMS mic, `BNO085` 9-axis sensor-fusion IMU (+ 32.768 kHz crystal). **Socketed 0.1" breakouts**: 2.0" ST7789 SPI display, CC1101 module (SMA), PN532 module (SPI), LF RFID 125 kHz breakout, Arducam Mega 3MP/5MP SPI camera, 4 Ω JST-PH speaker |
+| **Rev A — carrier** | 4-layer, JLC PCBA for fine-pitch parts, hand-solder headers/modules | On-board: power (USB-C, USBLC6-2SC6, TUSB320LAI, BQ25895, TPS63020, MAX17048, AP2112K-3.3, `SW5` power switch, `JP1–JP3` jumpers), `ESP32-S3-WROOM-1-N16R8`, `ESP32-C5-WROOM-1U-N8R8`, `TCA8418` + 5×4 keypad (with `S1–S4` display soft keys), **2× 8-LED addressable RGB bars (`16× WS2812B-2020`, power-gated via `AO3401A`)**, **Qwiic / STEMMA QT I²C expansion (`J12`)**, Hirose DM3AT microSD, IR transceiver (`TSOP38238` + `AO3400A`/940 nm LED), `MAX98357A` I2S 3W speaker amp, `ICS-43434` I2S MEMS mic, `BNO085` 9-axis sensor-fusion IMU (+ 32.768 kHz crystal). **Socketed 0.1" breakouts**: 2.0" ST7789 SPI display, CC1101 module (SMA), PN532 module (SPI), LF RFID 125 kHz breakout, Arducam Mega 3MP/5MP SPI camera, 4 Ω JST-PH speaker |
 | **Rev B — integrated** | 4-layer, impedance-controlled, full PCBA | Same netlist/firmware, radios chip-down: CC1101 + balun + SMA, ST25R3916 + tuned PCB coil, EM4095 + 125 kHz coil, bare FPC ST7789 display |
 
 ## 1. Block diagram
@@ -83,7 +83,7 @@ N16R8 uses Octal PSRAM → GPIO 26–37 unavailable. Straps: 0, 3, 45, 46 (45/46
 
 ### TCA8418 pins (18 / 18 pins utilized cleanly)
 
-- **Keypad 5×4 = 20 keys (`ROW0..4`, `COL0..3`):** `0–9`, `*`, `#`, `↑ ↓ ← →`, `OK`, `Back`, `F1`, `F2`
+- **Keypad 5×4 = 20 keys (`ROW0..4`, `COL0..3`):** Row 0 contextual soft keys (`S1–S4`) directly beneath the 2.0" display + `LT, UP, DN, RT` + `0–9`, `*`, `#`
 - **Outputs (5 pins):**
   - `ROW5` → `LCD_RST` (`10k` pull-up)
   - `ROW6` → `1 kΩ` (`R32`) → `C5_EN` (`10k` pull-up + `1 µF` RC delay)
@@ -114,6 +114,8 @@ N16R8 uses Octal PSRAM → GPIO 26–37 unavailable. Straps: 0, 3, 45, 46 (45/46
 | 1 | 7 | `IR_TX` | `100 Ω` gate + `10k` pull-down → `AO3400A` N-FET → 940 nm IR LED (`22 Ω` `0805` 1/4W) |
 | 8 / 9 / 23 / 25 | 10 / 11 / 21 / 26 | `LF_SHD`, `LF_MOD`, `LF_DEMOD`, `LF_CLK` | 125 kHz LF RFID header `J6` |
 | 13 / 14 | 13 / 14 | `C5_USB_DM`, `C5_USB_DP` | Recovery USB Serial/JTAG header `J7` |
+| 3 | 5 | `LED_PWR_N` | Active-LOW gate to `AO3401A` (`Q2`) P-FET powering `+3V3_LED` (`0 µA` sleep!) |
+| 26 | 27 | `LED_DATA` | Hardware RMT 1-wire data (`330 Ω` `R44`) → 2× 8-LED `WS2812B-2020` RGB bars (`D4–D19`) |
 
 ## 4b. Rev A breakout headers (0.1" / 2.54 mm & JST-PH)
 
@@ -123,9 +125,10 @@ N16R8 uses Octal PSRAM → GPIO 26–37 unavailable. Straps: 0, 3, 45, 46 (45/46
 - **LF RFID (`J6`, 1×6):** `1:+3V3_RF, 2:GND, 3:LF_SHD, 4:LF_MOD, 5:LF_DEMOD, 6:LF_CLK`
 - **SPI Camera (`J10`, 1×6, Arducam Mega 3MP/5MP):** `1:+3V3, 2:GND, 3:QSPI_SCK, 4:QSPI_D1(MISO), 5:QSPI_D0(MOSI), 6:CAM_CS`
 - **Speaker (`J11`, 1×2 JST-PH 2.0 mm):** `1:OUTP, 2:OUTN` (4 Ω / 8 Ω 1–3 W mini speaker driven by `MAX98357A`)
+- **Qwiic / STEMMA QT (`J12`, 1×4 JST-SH 1.0 mm):** `1:GND, 2:+3V3, 3:I2C_SDA, 4:I2C_SCL` (plug-in I²C expansion port)
 
 ## 5. Verification summary
 
 - **KiCad 9 ERC (`kicad-cli sch erc`):** **0 errors** across all 7 hierarchical schematic sheets.
-- **Footprint & pad audit:** **174 / 174 components** verified 1-to-1 against KiCad 9 footprints (including custom `wmt:ESP32-C5-WROOM-1U` and `Package_LGA:LGA-28_5.2x3.8mm_P0.5mm` for `BNO085`).
+- **Footprint & pad audit:** **200 / 200 components** verified 1-to-1 against KiCad 9 footprints (including custom `wmt:ESP32-C5-WROOM-1U`, `Package_LGA:LGA-28_5.2x3.8mm_P0.5mm` for `BNO085`, `16× WS2812B-2020`, and `JST-SH` Qwiic).
 - **ngspice simulations (`hardware/sim/spice_report.md`):** 7 simulations verified — EN/BOOT RC timing & `1k` contention protection, 38 kHz IR TX (`88.8 mA` peak, `0 µA` Hi-Z leakage), 400 kHz I2C bus (`2.2 kΩ` pull-ups), TPS63020 `3.30 V` divider & `1.5 µH / 3×22 µF` LC filter (`−75.9 dB @ 2.5 MHz`), BQ25895 `TS` & `STAT`, USB 2.0 FS `22 Ω` termination, and **40 MHz 4-bit QSPI** bus SI (`2.06 ns` rise time, `0.9%` overshoot across 4 loads).
