@@ -16,4 +16,5 @@ Handheld universal wireless sniffer, transceiver, and sensor platform designed i
 
 - `hardware/` — KiCad 9 project, 7 hierarchical schematics, custom symbol/footprint libraries (`hardware/lib/`), 4-layer PCB, and reproducible `ngspice` simulations (`hardware/sim/`)
 - [`docs/design.md`](docs/design.md) — Full pin maps, I²C address table, architecture diagram, and verification summary
+- [`docs/pcb_bom.csv`](docs/pcb_bom.csv) — Complete Rev A PCB & external-module BOM (all 200 components with DigiKey/Mouser links and pricing formulas)
 - [`docs/devkit_bom.csv`](docs/devkit_bom.csv) — Bench prototype devkit BOM with vendor links and cost formulas (Google Sheets ready)
