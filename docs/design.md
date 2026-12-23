@@ -119,7 +119,7 @@ N16R8 uses Octal PSRAM → GPIO 26–37 unavailable. Straps: 0, 3, 45, 46 (45/46
 
 ## 4b. Rev A breakout headers (0.1" / 2.54 mm & JST-PH)
 
-- **Display (`J4`, 1×8):** `1:GND, 2:+3V3, 3:LCD_SCK, 4:LCD_MOSI, 5:LCD_RST, 6:LCD_DC, 7:LCD_CS, 8:LCD_BL`
+- **Display (`J4`, 18-pin `0.5 mm` Adafruit EYESPI ZIF FPC — `Hirose FH12-18S-0.5SH`):** Compatible with Adafruit `#4311` (2.0" IPS ST7789, mounts flush in `35.5 × 59.2 mm` front bay) & `#2090` (2.8" Cap-Touch over flex cable); wired `EYE1:+3V3, EYE2:LCD_BL, EYE3:GND, EYE4:LCD_SCK, EYE5:LCD_MOSI, EYE7:LCD_DC, EYE8:LCD_RST, EYE9:LCD_CS, EYE13:I2C_SCL, EYE14:I2C_SDA` (Hirose pads `18..1` matched to Adafruit bottom-contact handedness!)
 - **Sub-GHz (`J8`, 1×8):** `1:GND, 2:+3V3_RF, 3:CC_GDO0, 4:CC_CS, 5:QSPI_SCK, 6:QSPI_D0, 7:QSPI_D1, 8:CC_GDO2`
 - **NFC (`J9`, 1×7):** `1:+3V3_RF, 2:GND, 3:QSPI_SCK, 4:QSPI_D1, 5:QSPI_D0, 6:NFC_CS, 7:NFC_IRQ`
 - **LF RFID (`J6`, 1×6):** `1:+3V3_RF, 2:GND, 3:LF_SHD, 4:LF_MOD, 5:LF_DEMOD, 6:LF_CLK`
