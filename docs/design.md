@@ -117,15 +117,17 @@ N16R8 uses Octal PSRAM → GPIO 26–37 unavailable. Straps: 0, 3, 45, 46 (45/46
 | 3 | 5 | `LED_PWR_N` | Active-LOW gate to `AO3401A` (`Q2`) P-FET powering `+3V3_LED` (`0 µA` sleep!) |
 | 26 | 27 | `LED_DATA` | Hardware RMT 1-wire data (`330 Ω` `R44`) → 2× 8-LED `WS2812B-2020` RGB bars (`D4–D19`) |
 
-## 4b. Rev A breakout headers (0.1" / 2.54 mm & JST-PH)
+## 4b. Rev A breakout & expansion connectors (All SMD — Zero Front Through-Holes!)
 
 - **Display (`J4`, 18-pin `0.5 mm` Adafruit EYESPI ZIF FPC — `Hirose FH12-18S-0.5SH`):** Compatible with Adafruit `#4311` (2.0" IPS ST7789, mounts flush in `35.5 × 59.2 mm` front bay) & `#2090` (2.8" Cap-Touch over flex cable); wired `EYE1:+3V3, EYE2:LCD_BL, EYE3:GND, EYE4:LCD_SCK, EYE5:LCD_MOSI, EYE7:LCD_DC, EYE8:LCD_RST, EYE9:LCD_CS, EYE13:I2C_SCL, EYE14:I2C_SDA` (Hirose pads `18..1` matched to Adafruit bottom-contact handedness!)
-- **Sub-GHz (`J8`, 1×8):** `1:GND, 2:+3V3_RF, 3:CC_GDO0, 4:CC_CS, 5:QSPI_SCK, 6:QSPI_D0, 7:QSPI_D1, 8:CC_GDO2`
-- **NFC (`J9`, 1×7):** `1:+3V3_RF, 2:GND, 3:QSPI_SCK, 4:QSPI_D1, 5:QSPI_D0, 6:NFC_CS, 7:NFC_IRQ`
-- **LF RFID (`J6`, 1×6):** `1:+3V3_RF, 2:GND, 3:LF_SHD, 4:LF_MOD, 5:LF_DEMOD, 6:LF_CLK`
-- **SPI Camera (`J10`, 1×6, Arducam Mega 3MP/5MP):** `1:+3V3, 2:GND, 3:QSPI_SCK, 4:QSPI_D1(MISO), 5:QSPI_D0(MOSI), 6:CAM_CS`
-- **Speaker (`J11`, 1×2 JST-PH 2.0 mm):** `1:OUTP, 2:OUTN` (4 Ω / 8 Ω 1–3 W mini speaker driven by `MAX98357A`)
-- **Qwiic / STEMMA QT (`J12`, 1×4 JST-SH 1.0 mm):** `1:GND, 2:+3V3, 3:I2C_SDA, 4:I2C_SCL` (plug-in I²C expansion port)
+- **Sub-GHz (`J8`, 8-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:GND, 2:+3V3_RF, 3:CC_GDO0, 4:CC_CS, 5:QSPI_SCK, 6:QSPI_D0, 7:QSPI_D1, 8:CC_GDO2`
+- **NFC (`J9`, 7-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:+3V3_RF, 2:GND, 3:QSPI_SCK, 4:QSPI_D1, 5:QSPI_D0, 6:NFC_CS, 7:NFC_IRQ`
+- **LF RFID (`J6`, 6-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:+3V3_RF, 2:GND, 3:LF_SHD, 4:LF_MOD, 5:LF_DEMOD, 6:LF_CLK`
+- **SPI Camera (`J10`, 6-pin keyed horizontal SMD JST-PH 2.0 mm, Arducam Mega 3MP/5MP):** `1:+3V3, 2:GND, 3:QSPI_SCK, 4:QSPI_D1(MISO), 5:QSPI_D0(MOSI), 6:CAM_CS`
+- **C5 Recovery USB (`J7`, 3-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:C5_USB_DM, 2:C5_USB_DP, 3:GND`
+- **Speaker (`J11`, 2-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:OUTP, 2:OUTN` (4 Ω / 8 Ω 1–3 W mini speaker driven by `MAX98357A`)
+- **LiPo Battery (`J2`, 2-pin keyed horizontal SMD JST-PH 2.0 mm):** `1:VBATT (+), 2:GND (-)`
+- **Qwiic / STEMMA QT (`J12`, 4-pin horizontal SMD JST-SH 1.0 mm):** `1:GND, 2:+3V3, 3:I2C_SDA, 4:I2C_SCL` (plug-in I²C expansion port)
 
 ## 5. Verification summary
 
