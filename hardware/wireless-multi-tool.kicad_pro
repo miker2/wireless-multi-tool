@@ -132,7 +132,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -501,7 +501,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.127,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -512,14 +512,14 @@
         "pcb_color": "rgb(220, 60, 40)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
-        "via_diameter": 0.6,
+        "track_width": 0.3,
+        "via_diameter": 0.55,
         "via_drill": 0.3,
         "wire_width": 10
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
+        "clearance": 0.127,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.15,
@@ -537,7 +537,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.14,
+        "clearance": 0.127,
         "diff_pair_gap": 0.14,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.16,
@@ -599,6 +599,34 @@
       {
         "netclass": "QSPI_HighSpeed",
         "pattern": "LCD_MOSI"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*PMID*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VSYS_BB*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*3V3_RAW*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*3V3_RF_RAW*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*3V3_LED*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*L1-Pad*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*L2-Pad*"
       }
     ]
   },
